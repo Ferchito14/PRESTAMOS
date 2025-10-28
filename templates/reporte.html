@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h3>Reporte de Uso por Usuario</h3>
+<table class="table table-bordered">
+  <tr class="table-info">
+    <th>Usuario</th><th>Total préstamos</th>
+  </tr>
+  {% for r in reporte %}
+  <tr>
+    <td>{{ r[0] }}</td><td>{{ r[1] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

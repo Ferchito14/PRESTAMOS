@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h3>Equipos</h3>
+
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-4">
+    <input type="text" class="form-control" name="nombre" placeholder="Nombre del equipo" required>
+  </div>
+  <div class="col-md-3">
+    <input type="text" class="form-control" name="estado" placeholder="Estado" required>
+  </div>
+  <div class="col-md-3">
+    <input type="text" class="form-control" name="ubicacion" placeholder="Ubicación" required>
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-success w-100">Agregar</button>
+  </div>
+</form>
+
+<table class="table table-bordered">
+  <tr class="table-primary">
+    <th>ID</th><th>Nombre</th><th>Estado</th><th>Ubicación</th>
+  </tr>
+  {% for e in equipos %}
+  <tr>
+    <td>{{ e[0] }}</td><td>{{ e[1] }}</td><td>{{ e[2] }}</td><td>{{ e[3] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

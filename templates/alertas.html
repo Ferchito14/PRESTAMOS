@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h3>Alertas de Equipos No Devueltos</h3>
+<table class="table table-bordered">
+  <tr class="table-danger">
+    <th>Equipo</th><th>Usuario</th><th>Fecha préstamo</th>
+  </tr>
+  {% for a in alertas %}
+  <tr>
+    <td>{{ a[0] }}</td><td>{{ a[1] }}</td><td>{{ a[2] }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3">No hay equipos pendientes de devolución.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
+

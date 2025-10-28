@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h3>Préstamos</h3>
+
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-4">
+    <select name="id_equipo" class="form-select" required>
+      <option value="">Seleccione equipo</option>
+      {% for e in equipos %}
+      <option value="{{ e[0] }}">{{ e[1] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <select name="id_usuario" class="form-select" required>
+      <option value="">Seleccione usuario</option>
+      {% for u in usuarios %}
+      <option value="{{ u[0] }}">{{ u[1] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <button class="btn btn-success w-100">Registrar préstamo</button>
+  </div>
+</form>
+
+<table class="table table-bordered">
+  <tr class="table-primary">
+    <th>ID</th><th>Equipo</th><th>Usuario</th><th>Fecha préstamo</th><th>Devolución</th><th>Acción</th>
+  </tr>
+  {% for p in prestamos %}
+  <tr>
+    <td>{{ p[0] }}</td><td>{{ p[1] }}</td><td>{{ p[2] }}</td><td>{{ p[3] }}</td>
+    <td>{{ p[4] if p[4] else 'Pendiente' }}</td>
+    <td>
+      {% if not p[4] %}
+      <a href="{{ url_for('devolver', id=p[0]) }}" class="btn btn-warning btn-sm">Devolver</a>
+      {% else %}
+      <span class="text-success">Devuelto</span>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
